@@ -16,7 +16,7 @@ function ProjectVisual({project,index}) {
     {project.visual==="frame" && <><div className="frame-landscape"><i/><b/><span/></div><div className="visual-bigtype">FRAME<span>®</span></div><div className="visual-note">MAKE THE NEXT<br/>FRAME COUNT.</div></>}
     {project.visual==="mood" && <><div className="mood-orb orb-one"/><div className="mood-orb orb-two"/><div className="visual-bigtype">MAKE<br/><em>some</em><br/>NOISE<span>!</span></div><div className="visual-note">A PLAYGROUND<br/>FOR THE CURIOUS.</div></>}
     {project.visual==="auraan" && <><div className="album-art"><i/><b/></div><div className="music-copy"><small>NOW PLAYING</small><strong>Midnight City</strong><span>M83 · Hurry Up, We're Dreaming</span><div className="music-line"/></div><div className="visual-note">YOUR SOUND.<br/>YOUR SPACE.</div></>}
-    {project.visual==="bookings" && <><div className="booking-ui"><span>BOOKING OVERVIEW</span><strong>Live updates</strong><div className="booking-chart">{[32,58,44,77,61,88,49,72,93,63,82,54].map((h,i)=><i key={i} style={{height:h+"%"}}/>)}</div><div className="booking-ui-foot">RESERVATIONS · ACTIVITY · STATUS</div></div></>}
+    {project.visual==="creovis" && <><div className="creovis-mark">creovis<span>®</span></div><div className="creovis-copy">IDEAS INTO<br/><em>impact.</em></div><div className="creovis-orbit"/><div className="creovis-footer">DIGITAL EXPERIENCES · CREATIVE GROWTH</div></>}
   </div><span className="visual-index">0{index+1} / SELECTED WORK</span></div>;
 }
 
