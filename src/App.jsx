@@ -124,6 +124,7 @@ function Hero() {
     <div className="signal-strip" aria-label="Design, development and experimentation">
       <div className="signal-track"><span>DESIGN WITH INTENT</span><Asterisk size={16} /><span>BUILD WITH CURIOSITY</span><Asterisk size={16} /><span>DETAILS THAT MATTER</span><Asterisk size={16} /><span>DESIGN WITH INTENT</span><Asterisk size={16} /><span>BUILD WITH CURIOSITY</span><Asterisk size={16} /></div>
     </div>
+    </>
   );
 }
 
