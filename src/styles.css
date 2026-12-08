@@ -106,3 +106,64 @@
 @media(max-width:900px){.project-row,.project-row:nth-child(even){grid-template-columns:1.15fr .85fr}.project-visual{height:340px}.skills-intro{grid-template-columns:1fr 1.5fr}.skills-side-note{display:none}.toolkit-row{grid-template-columns:100px 1fr}.toolkit-aside{display:none}}
 @media(max-width:650px){.section-pad{padding:76px 0}.hero-index-strip{display:grid;grid-template-columns:1fr 1fr;gap:10px}.project-list-intro,.project-list-outro{font-size:8px}.project-row,.project-row:nth-child(even){padding:27px 0}.project-visual{height:270px}.about-manifesto{align-items:flex-start;flex-direction:column;gap:10px}.about-manifesto strong{font-size:28px}.skills-intro{grid-template-columns:1fr;gap:18px;margin-bottom:35px}.skills-intro h2{font-size:53px}.toolkit-row{grid-template-columns:1fr;gap:13px;padding:20px 0}.toolkit-items span{font-size:12px;padding:8px 10px}.skills-footnote{flex-direction:column;font-size:8px}.learning-section .credentials{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:25px}.contact-panel{min-height:380px}}
 @media(prefers-reduced-motion:reduce){.toolkit-items span{transition:none}}
+
+/* Dark art-directed visual direction */
+:root{color-scheme:dark;--paper:#111214;--white:#17191c;--ink:#f1eee8;--muted:#a19da0;--line:#34343a;--blue:#b79be9;--blue-dark:#9b7dd5;--orange:#e9a2a6;background:var(--paper);color:var(--ink)}
+html,body{background:#111214;color:#f1eee8}
+.site-header{border-color:#34343a}
+.brand span,.eyebrow,.hero h1 span,.section-heading h2 span,.about-headline h2 span,.learning-layout h2 span,.contact-panel h2 span{color:#b79be9}
+.main-nav>a:not(.nav-cta):hover,.footer a:hover{color:#d6c4ff}
+.nav-cta,.button-primary{background:#b79be9;color:#17151b;border-radius:999px}
+.nav-cta:hover,.button-primary:hover{background:#d0baf6;color:#17151b}
+.hero-intro,.section-heading>p,.about-bottom p,.skills-intro p{color:#b0abb0}
+.hero{padding-top:28px}
+.hero-main{grid-template-columns:.9fr 1.1fr;gap:3%;padding:42px 0 32px}
+.hero h1{font-size:clamp(57px,7vw,96px);line-height:.93}
+.hero-portrait{background:transparent;min-height:510px;padding:0;overflow:visible}
+.portrait-art-wrap{position:absolute;inset:0;overflow:visible}
+.portrait-art{position:absolute;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 18px 25px #0008)}
+.portrait-note{position:absolute;font:600 16px/1.1 "DM Mono",monospace;letter-spacing:.05em;color:#e7c7a5;z-index:2}
+.portrait-note-one{right:1%;top:8%;transform:rotate(-7deg)}
+.portrait-note-two{left:0;bottom:12%;font-size:10px;color:#c5b0ed}
+.portrait-doodle{position:absolute;color:#e7c7a5;font-size:36px}
+.portrait-doodle-one{left:5%;top:20%;transform:rotate(-20deg)}
+.portrait-doodle-two{right:8%;top:30%;color:#d99aa7}
+.hero-portrait .composition-caption{left:4px;bottom:-4px;color:#8c858d}
+.hero-index-strip,.hero-bottomline{border-color:#34343a;color:#938e96}
+.work-section{background:#17191c}
+.project-list{border-color:#3a3b40}
+.project-row{border-color:#3a3b40}
+.project-type,.project-description{color:#b4afb5}
+.project-stack span{background:#24252a;border-color:#414149;color:#d6d0d9}
+.project-visual{border:1px solid #3d3b43}
+.project-list-intro,.project-list-outro,.more-work{color:#a49da7}
+.visual-chrome,.visual-index{color:#49454e}
+.about-section{background:#1e2024}
+.about-manifesto{border-color:#45434a;color:#aaa3ae}
+.about-manifesto strong{color:#f1eee8}
+.about-bottom>a{color:#c8b1f1}
+.skills-section{background:#151619}
+.toolkit-board,.toolkit-row{border-color:#393940}
+.toolkit-label,.toolkit-aside,.skills-footnote{color:#aaa3ad}
+.toolkit-items span{background:#202126;border-color:#414149;color:#e9e3ed}
+.toolkit-items span:hover{background:#b79be9;color:#17151b;border-color:#b79be9}
+.experience-section{background:#202127}
+.experience-row{border-color:#414149}
+.experience-period,.experience-org{color:#c4b1e7}
+.experience-row p,.experience-row li{color:#c0bbc3}
+.learning-section{background:#17191c}
+.learning-section .credentials{border-color:#414149}
+.credential{border-color:#414149}
+.contact-section{background:#111214}
+.contact-panel{background:#b79be9;color:#17151b;border-radius:4px}
+.contact-panel .eyebrow,.contact-panel h2 span{color:#30233f}
+.contact-panel p{color:#3f3549}
+.contact-panel a{color:#17151b;border-color:#5c4d70}
+.contact-decoration{color:#d9c8fa}
+.footer{border-color:#34343a;color:#b2acb4}
+.footer .brand{color:#f1eee8}
+.footer small{color:#8d8790}
+.project-visual-link:hover .project-visual{box-shadow:0 25px 50px #0006}
+@media(max-width:900px){.hero-main{grid-template-columns:1fr 1fr}.hero-portrait{min-height:400px}}
+@media(max-width:650px){.hero-main{grid-template-columns:1fr;padding:36px 0 24px}.hero-portrait{min-height:390px;margin-top:12px}.hero h1{font-size:clamp(56px,13vw,78px)}.portrait-note-one{font-size:12px;right:0}.portrait-note-two{font-size:8px}.hero-portrait .composition-caption{bottom:-8px}.nav-cta{color:#17151b}}
+@media(prefers-reduced-motion:reduce){.portrait-art{transition:none}}
