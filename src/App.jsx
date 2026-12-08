@@ -1,152 +1,161 @@
-import {
-  ArrowRight,
-  Bot,
-  Braces,
-  CheckCircle2,
-  ChevronUp,
-  Cloud,
-  Code2,
-  Database,
-  Download,
-  ExternalLink,
-  Github,
-  Linkedin,
-  Mail,
-  Menu,
-  MessageSquare,
-  Rocket,
-  Award,
-  Server,
-  ShieldCheck,
-  Sparkles,
-  X,
-} from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import {
-  achievements,
-  certifications,
-  education,
-  experiences,
-  navItems,
-  philosophy,
-  profile,
-  projects,
-  skillGroups,
+  ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail, Menu, X,
+  ArrowRight, Sparkles, Code2, Layers3, MousePointer2, Smartphone,
+} from "lucide-react";
+import {
+  profile, navItems, projects, skillGroups, experiences, education,
 } from "./data/portfolio.js";
-
-const projectFilters = [
-  ["all", "All"],
-  ["full-stack", "Full Stack"],
-  ["product", "Product"],
-  ["security", "Security"],
-  ["iot", "IoT"],
-];
 
 function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
-    <header className={`site-header ${scrolled ? "site-header--scrolled" : ""}`}>
-      <a className="brand" href="#home" aria-label="Go to top">
-        <span className="brand-mark">BS</span>
-        <span>{profile.name}</span>
+    <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
+      <a className="wordmark" href="#home" aria-label="Bhavya Shukla, home">
+        <span className="wordmark-symbol">b<span>.</span></span>
+        <span>bhavya shukla</span>
       </a>
-      <button className="menu-button" type="button" onClick={() => setOpen((value) => !value)} aria-label="Toggle navigation" aria-expanded={open}>
-        {open ? <X size={21} /> : <Menu size={21} />}
+      <button className="menu-toggle" onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}>
+        {open ? <X /> : <Menu />}
       </button>
-      <nav className={open ? "nav nav--open" : "nav"} aria-label="Primary navigation">
-        {navItems.map(([label, id]) => (
-          <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>
-            {label}
-          </a>
-        ))}
+      <nav className={open ? "main-nav is-open" : "main-nav"} aria-label="Main navigation">
+        {navItems.map(([label, id]) => <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>{label}</a>)}
+        <a className="nav-contact" href="#contact" onClick={() => setOpen(false)}>Let’s talk <ArrowUpRight size={15} /></a>
       </nav>
     </header>
   );
 }
 
-function SectionHeading({ eyebrow, title, children }) {
+function Reveal({ children, className = "" }) {
+  const [node, setNode] = useState(null);
+  useEffect(() => {
+    if (!node) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      node.classList.add("is-visible");
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        node.classList.add("is-visible");
+        observer.disconnect();
+      }
+    }, { threshold: 0.12 });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [node]);
+  return <div ref={setNode} className={`reveal ${className}`}>{children}</div>;
+}
+
+function HeroArtwork() {
   return (
-    <div className="section-heading">
-      <p className="eyebrow">{eyebrow}</p>
-      <h2>{title}</h2>
-      {children && <p>{children}</p>}
+    <div className="hero-art" aria-label="A collage representing creative interface work">
+      <div className="art-orbit orbit-one" />
+      <div className="art-orbit orbit-two" />
+      <div className="art-stamp">INDEPENDENT<br />BY DESIGN</div>
+      <div className="art-window">
+        <div className="art-window-top"><span /><span /><span /><small>PLAY / EXPLORE / BUILD</small></div>
+        <div className="art-window-body">
+          <span className="art-kicker">DIGITAL PLAYGROUND — 001</span>
+          <strong>Ideas<br />in motion<span>.</span></strong>
+          <div className="art-window-bottom"><span>CREATIVE FRONTEND</span><span>2026 ↗</span></div>
+        </div>
+      </div>
+      <div className="art-note note-one">UI / UX<br />WITH A POINT OF VIEW</div>
+      <div className="art-note note-two"><span>✳</span> MADE TO<br />BE USED</div>
+      <div className="art-cursor"><MousePointer2 size={20} /></div>
     </div>
   );
 }
 
 function Hero() {
   return (
-    <section className="hero section" id="home">
-      <div className="hero-grid">
-        <div className="hero-copy reveal">
-          <div className="status-pill">
-            <Sparkles size={16} />
-            Open to full stack, AI, and product engineering roles
+    <section className="hero section-wrap" id="home">
+      <div className="hero-copy">
+        <Reveal><p className="eyebrow"><span className="availability-dot" /> CREATIVE FRONTEND DEVELOPER <span className="eyebrow-index">— 2026</span></p></Reveal>
+        <Reveal className="hero-title-wrap">
+          <h1>I make the<br /><span>web feel</span> <em>alive.</em></h1>
+        </Reveal>
+        <Reveal><p className="hero-intro">I’m Bhavya — a developer drawn to the space where thoughtful design meets useful technology. I build expressive interfaces, interactive experiences and products that solve real problems.</p></Reveal>
+        <Reveal>
+          <div className="hero-cta">
+            <a className="button button-dark" href="#work">Explore my work <ArrowDownRight size={17} /></a>
+            <a className="text-link" href="#contact">Get in touch <ArrowUpRight size={16} /></a>
           </div>
-          <h1>Full Stack Developer & AI-Native Builder</h1>
-          <p>
-            I am Bhavya Shukla, a Computer Science student specializing in IoT, with hands-on experience in full-stack web
-            development, databases, CRUD systems, backend workflows, and live product deployment.
-          </p>
-          <div className="hero-actions" aria-label="Primary actions">
-            <a className="btn btn-primary" href="#projects">
-              View Projects <ArrowRight size={18} />
-            </a>
-            <a className="btn btn-secondary" href={profile.resume} download>
-              Download Resume <Download size={18} />
-            </a>
-          </div>
-          <div className="social-row" aria-label="Social links">
-            <a href={profile.github} target="_blank" rel="noreferrer">
-              <Github size={18} /> GitHub
-            </a>
-            <a href={profile.linkedin} target="_blank" rel="noreferrer">
-              <Linkedin size={18} /> LinkedIn
-            </a>
-            <a href={`mailto:${profile.email}`}>
-              <Mail size={18} /> Email
-            </a>
-          </div>
-        </div>
-        <div className="hero-panel reveal" aria-label="Engineering profile snapshot">
-          <div className="terminal-window">
-            <div className="terminal-bar">
-              <span></span>
-              <span></span>
-              <span></span>
+        </Reveal>
+        <div className="hero-meta"><span>BASED IN INDIA</span><span>DESIGN-MINDED / CODE-DRIVEN</span></div>
+      </div>
+      <Reveal className="hero-art-wrap"><HeroArtwork /></Reveal>
+    </section>
+  );
+}
+
+function IntroLine() {
+  return (
+    <section className="statement-band" aria-label="Approach">
+      <Reveal>
+        <p className="statement-label">A LITTLE ABOUT HOW I WORK</p>
+        <h2>Curious by default.<br /><span>Intentional by design.</span></h2>
+        <p className="statement-copy">I look at what already exists, notice what could work better, then turn that gap into something people can actually use.</p>
+      </Reveal>
+    </section>
+  );
+}
+
+function ProjectArtwork({ project }) {
+  return (
+    <div className={`project-art project-art--${project.art}`} aria-label={`${project.title} visual artwork`}>
+      {project.art === "frame" && <>
+        <div className="frame-film"><span>FRAME / 001</span><div className="film-frame"><i /><i /><i /></div><small>SCENE 04 — TAKE 02</small></div>
+        <div className="frame-side"><span>STORYBOARD</span><b>04</b><span>SHOT LIST</span><b>12</b></div>
+        <div className="art-label">MAKE<br />THE CUT.</div>
+      </>}
+      {project.art === "mood" && <>
+        <div className="mood-shape mood-shape-a" /><div className="mood-shape mood-shape-b" /><div className="mood-shape mood-shape-c" />
+        <span className="mood-word">MOOD<span>!</span></span><span className="mood-side">A PLAYFUL DIGITAL WORLD</span>
+        <span className="mood-star">✳</span>
+      </>}
+      {project.art === "auraan" && <>
+        <div className="player-card"><div className="player-top"><span>AURAAN RADIO</span><span>● LIVE UI</span></div><div className="album-art"><span>A</span></div><b>Find your frequency.</b><small>YOUR MUSIC. YOUR FLOW.</small><div className="waveform">{Array.from({length: 36}, (_, i) => <i key={i} style={{"--bar": `${18 + ((i * 17) % 64)}%`}} />)}</div><div className="player-controls">◀ <strong>Ⅱ</strong> ▶</div></div>
+      </>}
+      {project.art === "bookings" && <>
+        <div className="booking-sheet"><div className="booking-head"><span>BOOKINGS / TODAY</span><span>↗</span></div><strong>Overview</strong><div className="booking-numbers"><b>08<small>NEW</small></b><b>24<small>ACTIVE</small></b><b>03<small>PENDING</small></b></div><div className="booking-lines"><i /><i /><i /><i /></div><div className="booking-pill">● ALL SYSTEMS READY</div></div>
+      </>}
+      {project.art === "creovis" && <>
+        <div className="creovis-type">C<span>R</span><br />EOVIS<span>.</span></div><div className="creovis-orbit" /><small className="creovis-caption">DIGITAL / BRAND / EXPERIENCE</small>
+      </>}
+    </div>
+  );
+}
+
+function Work() {
+  const [filter, setFilter] = useState("All");
+  const categories = ["All", "Creative", "Product"];
+  const visible = useMemo(() => filter === "All" ? projects : projects.filter(p => p.category === filter), [filter]);
+  return (
+    <section className="work-section section-wrap" id="work">
+      <div className="section-topline"><p className="eyebrow">SELECTED WORK / 01—05</p><span>A FEW THINGS I’VE PUT INTO THE WORLD</span></div>
+      <div className="work-heading"><h2>Made with<br /><span>curiosity.</span></h2><div><p>Different ideas, different challenges. The common thread is making the experience feel considered — from the first interaction to the last detail.</p><div className="work-filters" role="group" aria-label="Filter projects">{categories.map(c => <button key={c} className={filter === c ? "is-active" : ""} onClick={() => setFilter(c)}>{c}</button>)}</div></div></div>
+      <div className="project-list">
+        {visible.map((project, index) => <Reveal key={project.title} className="project-reveal">
+          <article className="project-row">
+            <a className="project-art-link" href={project.live || project.github} target="_blank" rel="noreferrer" aria-label={`Open ${project.title}`}><ProjectArtwork project={project} /><span className="project-open"><ArrowUpRight /></span></a>
+            <div className="project-details">
+              <div className="project-overline"><span>0{index + 1} / {project.kind}</span><span>{project.status}</span></div>
+              <h3>{project.title}</h3><p>{project.description}</p>
+              <div className="project-tags">{project.stack.map(s => <span key={s}>{s}</span>)}</div>
+              <div className="project-actions">{project.live && <a href={project.live} target="_blank" rel="noreferrer">Visit project <ArrowUpRight size={15} /></a>}<a href={project.github} target="_blank" rel="noreferrer">Source code <Github size={15} /></a></div>
             </div>
-            <pre>{`const engineer = {
-  name: "Bhavya Shukla",
-  education: "B.Tech CSE - IoT, 2026",
-  stack: ["JavaScript", "React.js", "SQL"],
-  ships: ["CRUD systems", "REST APIs", "live websites"],
-  mindset: "build, deploy, improve"
-};`}</pre>
-          </div>
-          <div className="metric-strip">
-            <div>
-              <strong>4+</strong>
-              <span>Featured builds</span>
-            </div>
-            <div>
-            <strong>2026</strong>
-            <span>Expected graduation</span>
-            </div>
-            <div>
-            <strong>25%</strong>
-            <span>Event participation growth</span>
-            </div>
-          </div>
-        </div>
+          </article>
+        </Reveal>)}
       </div>
     </section>
   );
@@ -154,401 +163,47 @@ function Hero() {
 
 function About() {
   return (
-    <section className="section" id="about">
-      <SectionHeading eyebrow="About" title="A builder who thinks in products, systems, and users.">
-        I like turning broad ideas into clean interfaces, practical APIs, database-backed workflows, and deployed products.
-      </SectionHeading>
-      <div className="about-grid">
-        <article className="panel">
-          <Rocket />
-          <h3>Professional Summary</h3>
-          <p>
-            Computer Science student with hands-on experience in full-stack web development, databases, and live product
-            deployment. Skilled in JavaScript, React.js, SQL, CRUD systems, and backend workflows.
-          </p>
-        </article>
-        <article className="panel">
-          <Braces />
-          <h3>Engineering Mindset</h3>
-          <p>
-            I care about readable code, resilient architecture, accessible UI, and the discipline to ship small improvements
-            quickly without losing sight of the bigger system.
-          </p>
-        </article>
-        <article className="panel">
-          <Bot />
-          <h3>AI-Native Development</h3>
-          <p>
-            I use AI tools as a thinking and execution layer for research, iteration, debugging, content systems, and faster
-            product prototyping while keeping engineering judgment in the loop.
-          </p>
-        </article>
-      </div>
-      <div className="education-card">
-        <div>
-          <p className="eyebrow">Education</p>
-          <h3>{education.degree}</h3>
-          <p>{education.institution}</p>
-        </div>
-        <strong>{education.graduation}</strong>
+    <section className="about-section section-wrap" id="about">
+      <div className="section-topline"><p className="eyebrow">A BIT ABOUT ME / 02</p><span>THE PERSON BEHIND THE PIXELS</span></div>
+      <div className="about-layout">
+        <div><h2>Good design<br />should <span>do</span><br />something.</h2><p className="about-note">Not just look good in a screenshot. It should guide, respond, explain, surprise — and make the next step feel obvious.</p></div>
+        <div className="about-content"><p className="about-lead">I’m a Computer Science student specialising in IoT, with a strong interest in creative frontend development and digital product experiences.</p><p>I enjoy taking a product from a rough idea to a working interface: understanding the use case, shaping the visual language, building the interactions and refining the details. I’m especially interested in teams that bring creativity and technology together.</p><div className="education-note"><span>EDUCATION</span><strong>{education.degree}</strong><small>{education.institution}</small></div></div>
       </div>
     </section>
   );
 }
 
-function Skills() {
-  const icons = [Code2, Server, Database, Cloud, Bot];
-
+function Capabilities() {
+  const icons = [Layers3, Code2, Smartphone, Sparkles];
   return (
-    <section className="section" id="skills">
-      <SectionHeading eyebrow="Skills" title="A practical stack for product teams and startups.">
-        Organized around the way real products are built: interface, API, data, deployment, and AI-assisted delivery.
-      </SectionHeading>
-      <div className="skills-grid">
-        {skillGroups.map((group, index) => {
-          const Icon = icons[index] || CheckCircle2;
-          return (
-            <article className="skill-card" key={group.title}>
-              <div className="skill-card-header">
-                <Icon size={22} />
-                <h3>{group.title}</h3>
-              </div>
-              <div className="tag-list">
-                {group.skills.map((skill) => (
-                  <span key={skill}>{skill}</span>
-                ))}
-              </div>
-            </article>
-          );
-        })}
-      </div>
-    </section>
-  );
-}
-
-function ProjectVisual({ project }) {
-  return (
-    <div className={`project-visual project-visual--${project.accent}`} aria-label={`${project.title} screenshot preview`}>
-      <div className="visual-sidebar">
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
-      <div className="visual-main">
-        <div className="visual-topline"></div>
-        <div className="visual-chart">
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
-        <div className="visual-rows">
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function Projects() {
-  const [filter, setFilter] = useState("all");
-  const filtered = useMemo(() => (filter === "all" ? projects : projects.filter((project) => project.category === filter)), [filter]);
-
-  return (
-    <section className="section" id="projects">
-      <SectionHeading eyebrow="Featured Projects" title="Work that shows product range and technical ownership.">
-        Each project card highlights the user problem, stack, deployment thinking, and architecture shape.
-      </SectionHeading>
-      <div className="filter-row" role="tablist" aria-label="Project filters">
-        {projectFilters.map(([id, label]) => (
-          <button key={id} className={filter === id ? "filter-button active" : "filter-button"} type="button" onClick={() => setFilter(id)}>
-            {label}
-          </button>
-        ))}
-      </div>
-      <div className="projects-grid">
-        {filtered.map((project) => (
-          <article className="project-card" key={project.title}>
-            <ProjectVisual project={project} />
-            <div className="project-content">
-              <p className="project-type">{project.type}</p>
-              <h3>{project.title}</h3>
-              <span className="project-period">{project.period}</span>
-              <p>{project.summary}</p>
-              <div className="tag-list compact">
-                {project.stack.map((item) => (
-                  <span key={item}>{item}</span>
-                ))}
-              </div>
-              <div className="architecture">
-                <ShieldCheck size={18} />
-                <span>{project.architecture}</span>
-              </div>
-              <p className="impact">{project.impact}</p>
-              <div className="project-links">
-                <a href={project.live} target={project.live.startsWith("http") ? "_blank" : undefined} rel="noreferrer">
-                  Live Demo <ExternalLink size={16} />
-                </a>
-                <a href={project.github} target="_blank" rel="noreferrer">
-                  GitHub <Github size={16} />
-                </a>
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
+    <section className="capabilities-section section-wrap" id="capabilities">
+      <div className="section-topline"><p className="eyebrow">WHAT I BRING / 03</p><span>TOOLS ARE ONLY PART OF THE STORY</span></div>
+      <h2>From first sketch<br />to <span>final interaction.</span></h2>
+      <div className="capability-grid">{skillGroups.map((group, i) => { const Icon = icons[i] || Code2; return <article key={group.title}><div className="capability-icon"><Icon size={20} /></div><h3>{group.title}</h3><p>{group.description}</p><div className="capability-tags">{group.skills.map(skill => <span key={skill}>{skill}</span>)}</div></article>; })}</div>
     </section>
   );
 }
 
 function Experience() {
   return (
-    <section className="section" id="experience">
-      <SectionHeading eyebrow="Experience" title="Technical ownership with leadership context." />
-      <div className="timeline">
-        {experiences.map((item) => (
-          <article className="timeline-item" key={`${item.role}-${item.org}`}>
-            <div className="timeline-dot"></div>
-            <div>
-              <span>{item.period}</span>
-              <h3>{item.role}</h3>
-              <p>{item.org}</p>
-              <ul>
-                {item.points.map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
-              </ul>
-            </div>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function Credentials() {
-  return (
-    <section className="section" id="credentials">
-      <SectionHeading eyebrow="Credentials" title="Certifications and achievements from the resume." />
-      <div className="credentials-grid">
-        <article className="credential-panel">
-          <div className="credential-heading">
-            <Award size={22} />
-            <h3>Certifications</h3>
-          </div>
-          <ul>
-            {certifications.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </article>
-        <article className="credential-panel">
-          <div className="credential-heading">
-            <CheckCircle2 size={22} />
-            <h3>Achievement</h3>
-          </div>
-          <ul>
-            {achievements.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-          <div className="language-row">
-            <span>English: Fluent</span>
-            <span>Hindi: Fluent</span>
-          </div>
-        </article>
-      </div>
-    </section>
-  );
-}
-
-function Philosophy() {
-  return (
-    <section className="section philosophy" id="philosophy">
-      <SectionHeading eyebrow="Engineering Philosophy" title="How I approach the work." />
-      <div className="philosophy-grid">
-        {philosophy.map((item, index) => (
-          <article key={item}>
-            <span>{String(index + 1).padStart(2, "0")}</span>
-            <p>{item}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function GithubActivity() {
-  const [state, setState] = useState({ loading: true, repos: [] });
-
-  useEffect(() => {
-    let cancelled = false;
-    fetch(`https://api.github.com/users/${profile.githubUser}/repos?sort=updated&per_page=4`)
-      .then((response) => (response.ok ? response.json() : Promise.reject(new Error("GitHub unavailable"))))
-      .then((repos) => {
-        if (!cancelled) setState({ loading: false, repos });
-      })
-      .catch(() => {
-        if (!cancelled) setState({ loading: false, repos: [] });
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  return (
-    <section className="github-panel" aria-label="GitHub activity">
-      <div>
-        <p className="eyebrow">GitHub Activity</p>
-        <h3>Recent public repositories</h3>
-      </div>
-      {state.loading && <p className="muted">Loading GitHub activity...</p>}
-      {!state.loading && state.repos.length === 0 && (
-        <p className="muted">
-          GitHub activity is available at <a href={profile.github}>{profile.githubUser}</a>.
-        </p>
-      )}
-      <div className="repo-list">
-        {state.repos.map((repo) => (
-          <a href={repo.html_url} target="_blank" rel="noreferrer" key={repo.id}>
-            <strong>{repo.name}</strong>
-            <span>{repo.language || "Repository"} / updated {new Date(repo.updated_at).toLocaleDateString()}</span>
-          </a>
-        ))}
-      </div>
+    <section className="experience-section section-wrap" id="experience">
+      <div className="section-topline"><p className="eyebrow">BEYOND THE BUILD / 04</p><span>COLLABORATION & OWNERSHIP</span></div>
+      <div className="experience-layout"><h2>Good work<br />is a <span>team sport.</span></h2><div className="experience-list">{experiences.map(item => <article key={item.role + item.org}><div><span>{item.type}</span><small>{item.period}</small></div><h3>{item.role}</h3><p>{item.org}</p><ul>{item.points.map(point => <li key={point}>{point}</li>)}</ul></article>)}</div></div>
     </section>
   );
 }
 
 function Contact() {
-  const [status, setStatus] = useState("");
-
-  async function handleSubmit(event) {
-  event.preventDefault();
-
-  const formData = new FormData(event.currentTarget);
-
-  setStatus("Sending...");
-
-  try {
-    const response = await fetch(
-      "https://formsubmit.co/ajax/901bb776799c0eac60543d69db7e1068",
-      {
-        method: "POST",
-        headers: {
-          Accept: "application/json",
-        },
-        body: formData,
-      }
-    );
-
-    if (!response.ok) {
-      throw new Error("Failed to send");
-    }
-
-    event.currentTarget.reset();
-    setStatus("Thanks! Your message was sent successfully.");
-  } catch (error) {
-    setStatus("Unable to send message. Please email me directly.");
-  }
-}
-
   return (
-    <section className="section contact-section" id="contact">
-      <SectionHeading eyebrow="Contact" title="Let's build something useful." />
-      <div className="contact-grid">
-        <div className="contact-card">
-          <h3>Best fit opportunities</h3>
-          <p>Full stack internships, AI-native product roles, product engineering teams, and early-stage startup builds.</p>
-          <div className="contact-links">
-            <a href={`mailto:${profile.email}`}>
-              <Mail size={18} /> {profile.email}
-            </a>
-            <a href={profile.github} target="_blank" rel="noreferrer">
-              <Github size={18} /> GitHub
-            </a>
-            <a href={profile.linkedin} target="_blank" rel="noreferrer">
-              <Linkedin size={18} /> LinkedIn
-            </a>
-          </div>
-        </div>
-        <form className="contact-form" onSubmit={handleSubmit}>
-        <input type="hidden" name="_captcha" value="false" />
-        <input type="hidden" name="_subject" value="New Portfolio Contact Form Submission" />
-          <label>
-            Name
-            <input name="name" type="text" autoComplete="name" required placeholder="Your name" />
-          </label>
-          <label>
-            Email
-            <input name="email" type="email" autoComplete="email" required placeholder="you@company.com" />
-          </label>
-          <label>
-            Message
-            <textarea name="message" rows="5" required placeholder="Tell me about the role, project, or collaboration." />
-          </label>
-          <button className="btn btn-primary" type="submit">
-            Send Message <MessageSquare size={18} />
-          </button>
-          <p className="form-status" role="status">{status}</p>
-        </form>
-      </div>
+    <section className="contact-section section-wrap" id="contact">
+      <div className="contact-card"><p className="eyebrow">HAVE A GOOD ONE IN MIND? / 05</p><h2>Let’s make<br /><span>it happen.</span></h2><div className="contact-bottom"><p>Open to creative frontend opportunities, thoughtful collaborations and interesting problems.</p><a className="button button-light" href={`mailto:${profile.email}`}>Say hello <ArrowUpRight size={17} /></a></div></div>
+      <div className="contact-links"><a href={`mailto:${profile.email}`}><Mail size={16} /> {profile.email}</a><a href={profile.github} target="_blank" rel="noreferrer"><Github size={16} /> GitHub</a><a href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin size={16} /> LinkedIn</a></div>
     </section>
   );
 }
 
-function BackToTop() {
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > 700);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  return (
-    <a className={visible ? "back-to-top visible" : "back-to-top"} href="#home" aria-label="Back to top">
-      <ChevronUp size={20} />
-    </a>
-  );
-}
-
 function App() {
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const timeout = window.setTimeout(() => setLoading(false), 500);
-    return () => window.clearTimeout(timeout);
-  }, []);
-
-  return (
-    <>
-      {loading && (
-        <div className="loader" aria-label="Loading portfolio">
-          <span></span>
-          Loading portfolio
-        </div>
-      )}
-      <Header />
-      <main>
-        <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <Experience />
-        <Credentials />
-        <Philosophy />
-        <GithubActivity />
-        <Contact />
-      </main>
-      <footer className="footer">
-        <span>(c) {new Date().getFullYear()} {profile.name}</span>
-        <span>Built with React, clean CSS, and startup energy.</span>
-      </footer>
-      <BackToTop />
-    </>
-  );
+  return <><a className="skip-link" href="#main">Skip to content</a><Header /><main id="main"><Hero /><IntroLine /><Work /><About /><Capabilities /><Experience /><Contact /></main><footer className="site-footer section-wrap"><a className="wordmark" href="#home"><span className="wordmark-symbol">b<span>.</span></span><span>bhavya shukla</span></a><span>DESIGNED WITH INTENTION. BUILT WITH CODE.</span><span>© {new Date().getFullYear()} BHAVYA SHUKLA</span></footer></>;
 }
 
 export default App;
