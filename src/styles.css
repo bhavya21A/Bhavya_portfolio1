@@ -167,3 +167,127 @@ html,body{background:#111214;color:#f1eee8}
 @media(max-width:900px){.hero-main{grid-template-columns:1fr 1fr}.hero-portrait{min-height:400px}}
 @media(max-width:650px){.hero-main{grid-template-columns:1fr;padding:36px 0 24px}.hero-portrait{min-height:390px;margin-top:12px}.hero h1{font-size:clamp(56px,13vw,78px)}.portrait-note-one{font-size:12px;right:0}.portrait-note-two{font-size:8px}.hero-portrait .composition-caption{bottom:-8px}.nav-cta{color:#17151b}}
 @media(prefers-reduced-motion:reduce){.portrait-art{transition:none}}
+
+
+/* 2026 portfolio scale + vinyl record wall */
+:root{--page:1360px}
+.page-wrap,.site-header{width:min(var(--page),calc(100% - 112px))}
+.site-header{height:88px}
+.main-nav{gap:38px}
+.main-nav>a{font-size:13px}
+.hero{min-height:calc(100vh - 88px);padding-top:38px}
+.hero-main{padding:58px 0 48px;gap:4%}
+.hero h1{font-size:clamp(68px,7.7vw,112px)}
+.hero-intro{font-size:18px;max-width:470px}
+.hero-portrait{min-height:570px}
+.section-pad{padding:150px 0}
+.section-heading h2,.about-headline h2,.learning-layout h2{font-size:clamp(62px,7vw,100px)}
+.record-heading{display:grid;grid-template-columns:1.2fr .65fr;gap:9%;align-items:end;margin-bottom:78px}
+.record-heading h2{font-size:clamp(68px,8.4vw,116px);line-height:.86;letter-spacing:-.095em;font-weight:600;margin:28px 0 0}
+.record-heading h2 span{color:#b79be9}
+.record-heading>p{max-width:390px;margin:0 0 8px;color:#b0abb0;font-size:17px;line-height:1.8}
+.record-wall-top{display:flex;justify-content:space-between;border-top:1px solid #414149;padding:18px 0 12px;color:#aaa3ad;font:500 10px "DM Mono",monospace;letter-spacing:.1em}
+.record-filters{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 34px}
+.record-filters button{display:flex;align-items:center;gap:14px;background:transparent;border:1px solid #484650;border-radius:999px;padding:11px 16px;color:#c9c2cd;font:500 11px "DM Mono",monospace;cursor:pointer;transition:background .25s,border-color .25s,color .25s}
+.record-filters button span{color:#93899e;font-size:9px}
+.record-filters button:hover,.record-filters button.active{background:#b79be9;border-color:#b79be9;color:#17151b}
+.record-filters button.active span,.record-filters button:hover span{color:#45375a}
+.record-wall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:7%;row-gap:88px}
+.record-card{min-width:0}
+.record-link{display:block;perspective:1400px}
+.record-stage{height:clamp(340px,37vw,520px);position:relative;display:flex;align-items:center;justify-content:center;isolation:isolate;overflow:hidden;background:#202127;border:1px solid #3b3943}
+.vinyl-disc{position:absolute;width:78%;aspect-ratio:1;border-radius:50%;right:5%;top:50%;transform:translate(0,-50%) rotate(-24deg);background:repeating-radial-gradient(circle,#17171b 0 2px,#29282e 2.5px 3.5px,#17171b 4px 6px);box-shadow:0 18px 42px #0009;transition:transform .8s cubic-bezier(.2,.8,.2,1),right .8s cubic-bezier(.2,.8,.2,1)}
+.vinyl-disc:before{content:"";position:absolute;inset:8%;border-radius:50%;border:1px solid #ffffff14}
+.vinyl-label{position:absolute;inset:37%;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;background:#b79be9;color:#201a2a;text-align:center}
+.vinyl-label span{font-size:clamp(12px,1.5vw,19px);font-weight:700;letter-spacing:-.06em}
+.vinyl-label small{font:8px "DM Mono",monospace}
+.record-sleeve{position:absolute;z-index:2;left:12%;top:50%;width:min(68%,390px);aspect-ratio:1/1.04;transform:translateY(-50%) rotate(-2deg);display:flex;flex-direction:column;padding:18px 20px 16px;overflow:hidden;background:#d8d2c7;color:#17151b;box-shadow:0 24px 55px #0008;transition:transform .8s cubic-bezier(.2,.8,.2,1),box-shadow .8s}
+.sleeve-topline,.sleeve-bottomline{display:flex;justify-content:space-between;gap:8px;font:500 8px "DM Mono",monospace;letter-spacing:.08em;position:relative;z-index:2}
+.sleeve-art{position:relative;flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.sleeve-kicker{position:absolute;top:8%;left:0;font:500 8px "DM Mono",monospace;letter-spacing:.12em;z-index:2}
+.sleeve-word{position:relative;z-index:2;font-size:clamp(44px,6.4vw,90px);line-height:.82;letter-spacing:-.1em;font-weight:700}
+.sleeve-word span{font:500 13px "DM Mono",monospace;vertical-align:top;margin-left:5px}
+.sleeve-caption{position:absolute;bottom:7%;left:0;font:500 9px/1.5 "DM Mono",monospace;letter-spacing:.08em;z-index:2}
+.record-hover-note{position:absolute;right:18px;bottom:16px;color:#bcb4c4;font:500 8px "DM Mono",monospace;letter-spacing:.12em;z-index:3}
+.record-hover-note span{color:#b79be9;font-size:14px;margin-left:7px}
+.record-link:hover .vinyl-disc{right:-8%;transform:translate(0,-50%) rotate(28deg)}
+.record-link:hover .record-sleeve{transform:translateY(-50%) rotate(0deg) translateX(-3%);box-shadow:0 30px 65px #000a}
+.record-link:hover .record-stage{border-color:#8c78b0}
+.record-frame .record-sleeve{background:#d5ddcf;color:#1d2922}
+.record-frame .sleeve-word{font-size:clamp(56px,7vw,100px)}
+.frame-mark{position:absolute;display:block;border:1px solid #3f5848;transform:rotate(18deg)}
+.frame-mark-one{width:52%;height:50%;right:4%;top:17%}
+.frame-mark-two{width:34%;height:33%;right:13%;top:25%;background:#8fa68b44}
+.record-mood .record-sleeve{background:#d7ed4c;color:#271b3a}
+.record-mood .sleeve-word{font-size:clamp(56px,7vw,100px);font-style:italic}
+.mood-mark{position:absolute;border-radius:50%;display:block}
+.mood-mark-one{width:42%;aspect-ratio:1;right:-12%;top:8%;background:#b79be9}
+.mood-mark-two{width:20%;aspect-ratio:1;left:8%;bottom:14%;background:#f39dbb}
+.record-auraan .record-sleeve{background:#262a30;color:#f4eee5}
+.record-auraan .vinyl-label{background:#d8b58d;color:#24211e}
+.record-auraan .sleeve-word{font-size:clamp(48px,6.5vw,88px);font-weight:500}
+.auraan-mark{position:absolute;width:44%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 50%,#d9b88e 0 3%,transparent 4%),radial-gradient(circle at 50% 50%,#8c987d 0 24%,transparent 25%),linear-gradient(145deg,#6e776a,#171d20);right:0;bottom:7%;box-shadow:0 14px 30px #0006}
+.record-creovis .record-sleeve{background:#15151a;color:#f5f0f4}
+.record-creovis .vinyl-label{background:#ff4d91;color:#23131c}
+.record-creovis .sleeve-word{font-size:clamp(42px,5.8vw,78px)}
+.creovis-mark-art{position:absolute;width:48%;height:45%;right:-4%;bottom:8%;border:1px solid #ff4d91;border-radius:50%;box-shadow:0 0 0 18px #ff4d9112,0 0 0 38px #ff4d910c}
+.record-card-info{padding:22px 2px 0}
+.record-card-meta{display:flex;justify-content:space-between;gap:15px;color:#9b94a0;font:500 9px "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
+.record-card-info h3{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:17px 0 8px;font-size:clamp(32px,4vw,52px);line-height:1;letter-spacing:-.07em}
+.record-card-info h3>a{display:flex;align-items:center;gap:5px;color:#c4a9f2;transition:transform .25s}
+.record-card-info h3>a:hover{transform:translate(3px,-3px)}
+.record-card-info>p{max-width:560px;color:#b0abb4;font-size:15px;line-height:1.75;margin:13px 0 18px}
+.record-tags{display:flex;flex-wrap:wrap;gap:8px}
+.record-tags span{padding:8px 11px;border:1px solid #45424c;border-radius:999px;color:#d5cedb;font:10px "DM Mono",monospace}
+.record-actions{display:flex;gap:24px;flex-wrap:wrap;margin-top:22px;font:500 9px "DM Mono",monospace;letter-spacing:.08em}
+.record-actions a,.record-actions>span{display:inline-flex;align-items:center;gap:7px;color:#c8b1f1}
+.record-actions a:hover{color:#fff}
+.record-wall-footer{display:flex;justify-content:space-between;gap:18px;border-top:1px solid #414149;margin-top:100px;padding-top:22px;color:#a49da7;font:500 9px "DM Mono",monospace;letter-spacing:.1em}
+.record-wall-footer a{color:#c8b1f1}
+.record-wall-footer a:hover{color:#fff}
+.about-headline h2{font-size:clamp(68px,8vw,112px)}
+.skills-intro h2{font-size:clamp(60px,7vw,92px)}
+.experience-row h3{font-size:clamp(24px,3vw,34px)}
+.contact-panel{min-height:480px;padding:48px}
+.contact-panel h2{font-size:clamp(76px,10vw,132px)}
+.footer{padding-block:30px}
+@media(max-width:900px){
+ .page-wrap,.site-header{width:calc(100% - 64px)}
+ .record-wall{column-gap:4%;row-gap:65px}
+ .record-stage{height:clamp(300px,44vw,410px)}
+ .record-sleeve{width:72%;left:9%}
+ .record-heading{gap:5%}
+ .record-heading h2{font-size:clamp(60px,9vw,86px)}
+ .record-card-info>p{font-size:14px}
+}
+@media(max-width:650px){
+ .page-wrap,.site-header{width:calc(100% - 36px)}
+ .site-header{height:70px}
+ .section-pad{padding:88px 0}
+ .hero{min-height:auto}
+ .hero-main{padding:42px 0 30px}
+ .hero h1{font-size:clamp(58px,14vw,82px)}
+ .hero-intro{font-size:15px}
+ .hero-portrait{min-height:390px}
+ .record-heading{grid-template-columns:1fr;gap:24px;margin-bottom:42px}
+ .record-heading h2{font-size:clamp(58px,14vw,82px);margin-top:20px}
+ .record-heading>p{font-size:15px}
+ .record-wall-top{font-size:8px}
+ .record-filters{gap:7px;margin-bottom:25px}
+ .record-filters button{padding:9px 12px;font-size:10px;gap:8px}
+ .record-wall{grid-template-columns:1fr;row-gap:54px}
+ .record-stage{height:min(105vw,430px)}
+ .record-sleeve{width:74%;left:10%;padding:14px}
+ .sleeve-word{font-size:clamp(56px,13vw,84px)}
+ .record-frame .sleeve-word,.record-mood .sleeve-word{font-size:clamp(64px,15vw,94px)}
+ .record-card-info{padding-top:17px}
+ .record-card-info h3{font-size:38px}
+ .record-card-info>p{font-size:14px}
+ .record-wall-footer{margin-top:60px;flex-direction:column;gap:12px}
+ .contact-panel{padding:30px 24px;min-height:390px}
+ .contact-panel h2{font-size:clamp(68px,16vw,100px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .vinyl-disc,.record-sleeve,.record-filters button,.record-card-info h3>a{transition:none!important}
+ .record-link:hover .vinyl-disc{transform:translate(0,-50%)}
+}
