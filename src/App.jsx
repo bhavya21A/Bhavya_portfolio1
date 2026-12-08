@@ -12,17 +12,48 @@ function Hero() {
 }
 
 function ProjectVisual({project,index}) {
-  const [imageFailed,setImageFailed] = useState(false);
-  return <div className={`project-visual visual-${project.visual}`}>{project.screenshot && !imageFailed && <img className="project-screenshot" src={project.screenshot} alt={`${project.title} website screenshot`} onError={()=>setImageFailed(true)}/>}<div className="visual-chrome"><span>{project.title.toUpperCase()}</span><span>PROJECT / 0{index+1}</span></div><div className="visual-content">
-    {project.visual==="frame" && <><div className="frame-landscape"><i/><b/><span/></div><div className="visual-bigtype">FRAME<span>®</span></div><div className="visual-note">MAKE THE NEXT<br/>FRAME COUNT.</div></>}
-    {project.visual==="mood" && <><div className="mood-orb orb-one"/><div className="mood-orb orb-two"/><div className="visual-bigtype">MAKE<br/><em>some</em><br/>NOISE<span>!</span></div><div className="visual-note">A PLAYGROUND<br/>FOR THE CURIOUS.</div></>}
-    {project.visual==="auraan" && <><div className="album-art"><i/><b/></div><div className="music-copy"><small>NOW PLAYING</small><strong>Midnight City</strong><span>M83 · Hurry Up, We're Dreaming</span><div className="music-line"/></div><div className="visual-note">YOUR SOUND.<br/>YOUR SPACE.</div></>}
-    {project.visual==="creovis" && <><div className="creovis-mark">creovis<span>®</span></div><div className="creovis-copy">IDEAS INTO<br/><em>impact.</em></div><div className="creovis-orbit"/><div className="creovis-footer">DIGITAL EXPERIENCES · CREATIVE GROWTH</div></>}
-  </div><span className="visual-index">0{index+1} / SELECTED WORK</span></div>;
+  return <div className={`record-stage record-${project.visual}`} aria-hidden="true">
+    <div className="vinyl-disc"><div className="vinyl-grooves"/><div className="vinyl-label"><span>{project.title}</span><small> SIDE A · 0{index+1}</small></div></div>
+    <div className="record-sleeve">
+      <div className="sleeve-topline"><span>BHAVYA SHUKLA</span><span>SELECTED WORK / 0{index+1}</span></div>
+      <div className="sleeve-art">
+        {project.visual==="frame" && <><span className="sleeve-kicker">A CREATIVE PRODUCTION TOOL</span><strong className="sleeve-word">FRAME<span>®</span></strong><i className="frame-mark frame-mark-one"/><i className="frame-mark frame-mark-two"/><span className="sleeve-caption">MAKE THE NEXT<br/>FRAME COUNT.</span></>}
+        {project.visual==="mood" && <><span className="sleeve-kicker">AN EXPERIMENT IN EXPRESSION</span><strong className="sleeve-word">MOOD<span>!</span></strong><i className="mood-mark mood-mark-one"/><i className="mood-mark mood-mark-two"/><span className="sleeve-caption">MAKE SOME<br/>NOISE.</span></>}
+        {project.visual==="auraan" && <><span className="sleeve-kicker">A DESKTOP MUSIC EXPERIENCE</span><strong className="sleeve-word">auraan<span>♫</span></strong><i className="auraan-mark"/><span className="sleeve-caption">YOUR SOUND.<br/>YOUR SPACE.</span></>}
+        {project.visual==="creovis" && <><span className="sleeve-kicker">DIGITAL STUDIO / 001</span><strong className="sleeve-word">creovis<span>®</span></strong><i className="creovis-mark-art"/><span className="sleeve-caption">IDEAS INTO<br/>IMPACT.</span></>}
+      </div>
+      <div className="sleeve-bottomline"><span>{project.category.toUpperCase()}</span><span>{project.period}</span></div>
+    </div>
+    <span className="record-hover-note">MOVE THE NEEDLE <span>↗</span></span>
+  </div>;
 }
 
 function Projects() {
-  return <section className="work-section section-pad reveal" id="work"><div className="page-wrap"><div className="section-heading"><span className="eyebrow">01 / SELECTED WORK</span><h2>A few things<br/>I’ve brought to life<span className="blue-period">.</span></h2><p>Different problems, different moods. All built with curiosity and a focus on how things feel to use.</p></div><div className="project-list"><div className="project-list-intro"><span>SELECTED BUILDS / 2025—26</span><span>04 PROJECTS <b>↘</b> MADE WITH INTENTION</span></div>{projects.map((project,index)=><article className="project-row" key={project.title}><a className="project-visual-link" href={project.live || project.github} target="_blank" rel="noreferrer" aria-label={`Open ${project.title}`}><ProjectVisual project={project} index={index}/></a><div className="project-info"><div className="project-number">0{index+1} <span>— {project.period}</span></div><h3>{project.title}<a href={project.github} target="_blank" rel="noreferrer" aria-label={`${project.title} source code`}><ArrowUpRight size={20}/></a></h3><p className="project-type">{project.type}</p><p className="project-description">{project.summary}</p><div className="project-stack">{project.stack.map(s=><span key={s}>{s}</span>)}</div><div className="project-visit">{project.live ? <a href={project.live} target="_blank" rel="noreferrer">VISIT PROJECT <ArrowUpRight size={14}/></a> : <span>{project.status || "IN PROGRESS"}</span>}<a href={project.github} target="_blank" rel="noreferrer">VIEW SOURCE <Github size={14}/></a></div></div></article>)}</div><div className="project-list-outro"><span>FROM FIRST SKETCH TO FINAL DETAIL.</span><span>MORE EXPERIMENTS IN PROGRESS ↗</span></div><div className="more-work"><span>ALWAYS EXPERIMENTING, ALWAYS LEARNING.</span><a href={profile.github} target="_blank" rel="noreferrer">More on GitHub <ArrowUpRight size={15}/></a></div></div></section>;
+  const [activeFilter,setActiveFilter] = useState("all");
+  const filters = [{id:"all",label:"All work"},{id:"interactive",label:"Interactive"},{id:"product",label:"Products"},{id:"web",label:"Websites"}];
+  const visibleProjects = activeFilter==="all" ? projects : projects.filter(project=>project.category===activeFilter);
+  return <section className="work-section section-pad reveal" id="work"><div className="page-wrap">
+    <div className="record-heading">
+      <div><span className="eyebrow">01 / THE PROJECT WALL</span><h2>Ideas worth<br/>putting on <span>record.</span></h2></div>
+      <p>A collection of things I’ve designed, built, broken, refined and learned from. Every project has its own sound.</p>
+    </div>
+    <div className="record-wall-top"><span>THE COLLECTION / 2025—26</span><span>{String(visibleProjects.length).padStart(2,"0")} RECORDS ON DISPLAY</span></div>
+    <div className="record-filters" role="group" aria-label="Filter projects">{filters.map(filter=><button key={filter.id} type="button" className={activeFilter===filter.id?"active":""} aria-pressed={activeFilter===filter.id} onClick={()=>setActiveFilter(filter.id)}>{filter.label}<span>{filter.id==="all"?projects.length:projects.filter(p=>p.category===filter.id).length}</span></button>)}</div>
+    <div className="record-wall">{visibleProjects.map(project=>{
+      const index=projects.indexOf(project);
+      return <article className="record-card" key={project.title}>
+        <a className="record-link" href={project.live || project.github} target="_blank" rel="noreferrer" aria-label={`Open ${project.title} project`}><ProjectVisual project={project} index={index}/></a>
+        <div className="record-card-info">
+          <div className="record-card-meta"><span>0{index+1} / {project.period}</span><span>{project.type}</span></div>
+          <h3>{project.title}<a href={project.github} target="_blank" rel="noreferrer" aria-label={`${project.title} source code}><Github size={19}/><ArrowUpRight size={14}/></a></h3>
+          <p>{project.summary}</p>
+          <div className="record-tags">{project.stack.map(tech=><span key={tech}>{tech}</span>)}</div>
+          <div className="record-actions">{project.live?<a href={project.live} target="_blank" rel="noreferrer">OPEN PROJECT <ArrowUpRight size={14}/></a>:<span>{project.status || "IN PROGRESS"}</span>}<a href={project.github} target="_blank" rel="noreferrer">SOURCE CODE <Github size={13}/></a></div>
+        </div>
+      </article>;
+    })}</div>
+    <div className="record-wall-footer"><span>MORE TRACKS ARE BEING MADE.</span><a href={profile.github} target="_blank" rel="noreferrer">EXPLORE THE GITHUB ARCHIVE <ArrowUpRight size={15}/></a></div>
+  </div></section>;
 }
 
 function About() {
