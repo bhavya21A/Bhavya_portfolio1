@@ -29,7 +29,6 @@ const filters = [
   ["all", "Everything"],
   ["interactive", "Interactive"],
   ["product", "Products"],
-  ["experiments", "Experiments"],
 ];
 
 function Header() {
