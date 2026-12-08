@@ -74,6 +74,7 @@ function Header() {
 
 function Hero() {
   return (
+    <>
     <section className="hero page-wrap" id="home">
       <div className="hero-copy reveal-on-scroll">
         <div className="availability">
