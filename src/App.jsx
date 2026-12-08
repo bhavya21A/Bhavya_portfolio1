@@ -37,10 +37,13 @@ function Header() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const hero = document.querySelector(".hero");
+    if (!hero || !("IntersectionObserver" in window)) return undefined;
+    const observer = new IntersectionObserver(([entry]) => {
+      setScrolled(!entry.isIntersecting);
+    }, { threshold: 0, rootMargin: "-72px 0px 0px 0px" });
+    observer.observe(hero);
+    return () => observer.disconnect();
   }, []);
 
   return (
@@ -118,6 +121,9 @@ function Hero() {
       </div>
       <a className="scroll-cue" href="#work"><span>SCROLL TO EXPLORE</span><ArrowDown size={15} /></a>
     </section>
+    <div className="signal-strip" aria-label="Design, development and experimentation">
+      <div className="signal-track"><span>DESIGN WITH INTENT</span><Asterisk size={16} /><span>BUILD WITH CURIOSITY</span><Asterisk size={16} /><span>DETAILS THAT MATTER</span><Asterisk size={16} /><span>DESIGN WITH INTENT</span><Asterisk size={16} /><span>BUILD WITH CURIOSITY</span><Asterisk size={16} /></div>
+    </div>
   );
 }
 
@@ -169,9 +175,9 @@ function ProjectArtwork({ project }) {
       {project.visual === "bookings" && (
         <div className="art-bookings">
           <div className="booking-top"><span>BOOKING OVERVIEW</span><span className="booking-live">● LIVE</span></div>
-          <div className="booking-number"><strong>128</strong><span>active reservations</span></div>
+          <div className="booking-number"><strong>LIVE</strong><span>booking updates</span></div>
           <div className="booking-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <div className="booking-rows"><span>Room 04 <b>Confirmed</b></span><span>Studio 02 <b>Pending</b></span><span>Hall 01 <b>Confirmed</b></span></div>
+          <div className="booking-rows"><span>Reservation feed <b>SYNC</b></span><span>Availability <b>TRACK</b></span><span>Updates <b>STREAM</b></span></div>
         </div>
       )}
       {project.visual === "flixly" && (
