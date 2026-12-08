@@ -58,3 +58,51 @@
 .reveal.visible{opacity:1;transform:translateY(0)}
 @media(max-width:650px){.skill-flip-card{height:360px}.skill-card-face{padding:26px}.skill-card-face h3{font-size:36px}.skill-card-back h3{font-size:28px}.skill-card-tags{gap:7px}.skill-card-tags span{padding:9px 10px;font-size:10px}}
 @media(prefers-reduced-motion:reduce){.hero-composition,.composition-stamp{animation:none!important}.project-visual,.project-screenshot,.skill-flip-inner,.project-info{transition:none!important}}
+
+/* Editorial density pass: stronger hierarchy, less dead space, no gimmick cards. */
+.section-pad{padding:104px 0}
+.hero{min-height:calc(100vh - 78px)}
+.hero-index-strip{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:13px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:500 9px "DM Mono",monospace;letter-spacing:.08em;color:#777b82;margin-bottom:18px}
+.hero-bottomline{border-top:0}
+.hero-composition{background-color:#e7e7e1;background-image:radial-gradient(#aeb2aa 0.65px,transparent .65px);background-size:12px 12px}
+.composition-window{box-shadow:12px 14px 0 #d4d6ce,0 25px 60px #20252b20}
+.section-heading{margin-bottom:52px}
+.project-list-intro,.project-list-outro{display:flex;justify-content:space-between;gap:16px;padding:14px 0;font:500 9px "DM Mono",monospace;letter-spacing:.08em;color:#777b82}
+.project-list-intro b{color:var(--blue);font-size:15px;padding:0 8px}
+.project-row{padding:34px 0;gap:6%;grid-template-columns:1.48fr .62fr}
+.project-row:nth-child(even){grid-template-columns:.62fr 1.48fr}
+.project-visual{height:420px}
+.project-info h3{font-size:clamp(38px,4.5vw,54px)}
+.project-description{margin:17px 0;max-width:390px}
+.project-stack span{background:#f2f2ed;border-color:#d3d5ce}
+.project-visit{margin-top:22px}
+.project-list-outro{border-bottom:1px solid var(--line);padding:18px 0 25px;color:var(--blue)}
+.about-section{position:relative}
+.about-manifesto{display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:1px solid #cdd0c8;border-bottom:1px solid #cdd0c8;padding:17px 0;margin:0 0 25px;font:500 9px "DM Mono",monospace;letter-spacing:.08em;color:#777}
+.about-manifesto strong{font:600 clamp(22px,3vw,34px)/.98 "Space Grotesk",sans-serif;letter-spacing:-.06em;color:var(--ink)}
+.about-bottom{border-top:0;padding-top:5px}
+.skills-section{background:#eeefea}
+.skills-intro{display:grid;grid-template-columns:1fr 1.5fr .7fr;gap:30px;align-items:end;margin-bottom:55px}
+.skills-intro h2{font-size:clamp(50px,6vw,78px);line-height:.94;letter-spacing:-.08em;margin:0;font-weight:600}
+.skills-intro h2 span{color:var(--blue)}
+.skills-intro p{font-size:13px;color:var(--muted);line-height:1.7;max-width:340px;margin:18px 0 0}
+.skills-side-note{font:500 9px "DM Mono",monospace;letter-spacing:.08em;line-height:1.7;color:#858991;text-align:right;padding-bottom:5px}
+.toolkit-board{border-top:1px solid #cfd1ca}
+.toolkit-row{display:grid;grid-template-columns:150px 1fr 150px;gap:25px;align-items:start;padding:25px 0;border-bottom:1px solid #cfd1ca}
+.toolkit-label,.toolkit-aside,.skills-footnote{font:500 9px "DM Mono",monospace;letter-spacing:.08em;color:#858991}
+.toolkit-items{display:flex;gap:9px;flex-wrap:wrap}
+.toolkit-items span{font-size:14px;letter-spacing:-.02em;padding:8px 12px;background:#fafaf6;border:1px solid #d9dbd4;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.toolkit-items span:hover{background:var(--blue);color:white;border-color:var(--blue);transform:translateY(-2px)}
+.toolkit-aside{text-align:right}
+.skills-footnote{display:flex;justify-content:space-between;gap:16px;padding-top:18px}
+.experience-section{background:#20232a;background-image:radial-gradient(#ffffff12 .7px,transparent .7px);background-size:13px 13px}
+.experience-row{padding:28px 0}
+.learning-section .learning-layout{position:relative}
+.learning-section .credentials{border-left:1px solid var(--line);padding-left:34px}
+.credential{padding:15px 0}
+.contact-panel{min-height:420px;background-image:radial-gradient(#ffffff24 .7px,transparent .7px);background-size:14px 14px}
+.contact-panel h2{margin:55px 0 45px}
+.footer{padding-top:25px}
+@media(max-width:900px){.project-row,.project-row:nth-child(even){grid-template-columns:1.15fr .85fr}.project-visual{height:340px}.skills-intro{grid-template-columns:1fr 1.5fr}.skills-side-note{display:none}.toolkit-row{grid-template-columns:100px 1fr}.toolkit-aside{display:none}}
+@media(max-width:650px){.section-pad{padding:76px 0}.hero-index-strip{display:grid;grid-template-columns:1fr 1fr;gap:10px}.project-list-intro,.project-list-outro{font-size:8px}.project-row,.project-row:nth-child(even){padding:27px 0}.project-visual{height:270px}.about-manifesto{align-items:flex-start;flex-direction:column;gap:10px}.about-manifesto strong{font-size:28px}.skills-intro{grid-template-columns:1fr;gap:18px;margin-bottom:35px}.skills-intro h2{font-size:53px}.toolkit-row{grid-template-columns:1fr;gap:13px;padding:20px 0}.toolkit-items span{font-size:12px;padding:8px 10px}.skills-footnote{flex-direction:column;font-size:8px}.learning-section .credentials{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:25px}.contact-panel{min-height:380px}}
+@media(prefers-reduced-motion:reduce){.toolkit-items span{transition:none}}
