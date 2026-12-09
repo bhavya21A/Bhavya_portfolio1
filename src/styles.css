@@ -353,3 +353,12 @@ html,body{background:#111214;color:#f1eee8}
 @media(max-width:800px){.featured-projects{gap:45px 18px}.mini-project-grid{grid-template-columns:1fr 1fr}.workbench-layout,.ask-layout{grid-template-columns:1fr;gap:35px}.playground-heading{gap:5%}}
 @media(max-width:600px){.featured-projects,.mini-project-grid{grid-template-columns:1fr}.featured-art{height:300px}.playground-heading{grid-template-columns:1fr;gap:20px}.playground-heading h2,.workbench-layout h2,.ask-layout h2{font-size:64px}.work-archive-note{flex-direction:column}.mini-art{height:190px}.ask-card{padding:18px}.workbench-list article{grid-template-columns:25px 1fr}.idea-status{grid-column:2;justify-self:start}}
 @media(prefers-reduced-motion:reduce){.featured-art>strong{transition:none}}
+
+/* Real project screenshots from public/images/projects */
+.featured-project-visual{background:#111214}
+.featured-art{height:clamp(260px,32vw,440px);display:block;isolation:isolate}
+.featured-art .project-screenshot{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .65s cubic-bezier(.2,.8,.2,1);position:relative;z-index:1}
+.featured-project-visual:hover .project-screenshot{transform:scale(1.035)}
+.featured-art .art-index{z-index:2;left:14px;top:14px;padding:7px 9px;background:#111214c9;color:#f5f0f7;backdrop-filter:blur(8px)}
+.featured-open{z-index:3}
+@media(max-width:600px){.featured-art{height:auto;aspect-ratio:4/3}}
