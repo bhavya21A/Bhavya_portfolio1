@@ -45,7 +45,7 @@ function Projects() {
         <a className="record-link" href={project.live || project.github} target="_blank" rel="noreferrer" aria-label={`Open ${project.title} project`}><ProjectVisual project={project} index={index}/></a>
         <div className="record-card-info">
           <div className="record-card-meta"><span>0{index+1} / {project.period}</span><span>{project.type}</span></div>
-          <h3>{project.title}<a href={project.github} target="_blank" rel="noreferrer" aria-label={`${project.title} source code}><Github size={19}/><ArrowUpRight size={14}/></a></h3>
+          <h3>{project.title}<a href={project.github} target="_blank" rel="noreferrer" aria-label={`${project.title} source code`} ><Github size={19}/><ArrowUpRight size={14}/></a></h3>
           <p>{project.summary}</p>
           <div className="record-tags">{project.stack.map(tech=><span key={tech}>{tech}</span>)}</div>
           <div className="record-actions">{project.live?<a href={project.live} target="_blank" rel="noreferrer">OPEN PROJECT <ArrowUpRight size={14}/></a>:<span>{project.status || "IN PROGRESS"}</span>}<a href={project.github} target="_blank" rel="noreferrer">SOURCE CODE <Github size={13}/></a></div>
